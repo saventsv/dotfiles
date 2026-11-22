@@ -32,6 +32,7 @@ gap = 10
 def restart_autostart(qtile):
     qtile.spawn("picom")
     qtile.spawn("polybar")
+    qtile.spawn("dunst")
     qtile.spawn(
         "feh --bg-fill --randomize /home/saven/Pictures/wallpapers"
     )
