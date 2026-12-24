@@ -46,6 +46,7 @@ keys = [
     # Applications
     Key([mod], "Return", lazy.spawn(terminal)),
     Key([alt], "space", lazy.spawn("rofi -show drun")),
+    Key([mod], "D", lazy.spawn("dolphin")),
     Key([mod], "m", lazy.spawn(
         "/home/saven/.config/i3/system-menu.sh"
     )),
