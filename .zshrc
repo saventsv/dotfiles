@@ -22,19 +22,38 @@ export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent"
 bindkey -v
 fzf_cd() {
     local dir
-    dir=$(fd --type d --max-depth 4 --hidden \
+    dir=$(fd --type d --max-depth 4 \
         --exclude .git --exclude .cache 2>/dev/null | fzf)
     if [[ -n "$dir" ]]; then
         cd "$dir"
         zle reset-prompt
     fi
+
+    zle reset-prompt
 }
+
 zle -N fzf_cd
 bindkey '^F' fzf_cd
 
-edit-command-line() {
-    zle edit-command-line
+fzf_edit() {
+    local file
+
+    file=$(fd --type f \
+        --exclude .git \
+        --exclude .cache |
+        fzf --preview 'cat -n {}')
+
+    if [[ -n "$file" ]]; then
+        nvim "$file"
+    fi
+
+    zle reset-prompt
 }
+
+zle -N fzf_edit
+bindkey '^E' fzf_edit
+
+autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^N' edit-command-line
 
